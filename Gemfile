@@ -57,7 +57,7 @@ group :development do
   gem "web-console"
 
   # Added for hot reloading
-  gem "hotwire-livereload", "~> 2.0"
+  gem "hotwire-livereload", "~> 2.1"
   
   # Preview emails in the browser instead of sending them
   gem 'letter_opener', '~> 1.10'
