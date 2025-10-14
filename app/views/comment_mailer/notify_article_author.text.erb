@@ -1,0 +1,8 @@
+New comment on "<%= @article.title %>"
+
+<%= (@comment.commenter.presence || "Someone") %> wrote:
+
+<%= @comment.body %>
+
+View the article:
+<%= article_url(@article) %>

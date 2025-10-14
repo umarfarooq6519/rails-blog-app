@@ -1,5 +1,6 @@
 class Article < ApplicationRecord
-  include Visible
+  include Visible # public/private/archived
+  belongs_to :user
 
   has_many :comments, dependent: :destroy
   paginates_per 3

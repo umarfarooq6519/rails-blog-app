@@ -6,6 +6,11 @@ Rails.application.routes.draw do
   resources :articles do
     resources :comments
   end
+  
+  # Mount the letter_opener web interface for browsing sent emails in development
+  if Rails.env.development?
+    mount LetterOpenerWeb::Engine, at: '/letter_opener'
+  end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check

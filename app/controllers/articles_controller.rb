@@ -1,6 +1,4 @@
 class ArticlesController < ApplicationController
-  # http_basic_authenticate_with name: "admin", password: "123", except: [ :index, :show ]
-
   before_action :authenticate_user!, except: [:index, :show]
 
   def index
@@ -37,10 +35,11 @@ class ArticlesController < ApplicationController
 
   def create
     # Initiates and saves an article
-    @article = Article.new(article_params)
+    # @article = Article.new(article_params)
+    @article = current_user.articles.build(article_params)
 
     if @article.save
-      redirect_to @article
+      redirect_to @article, notice: "Article was successfully created!"
     else
       render :new, status: :unprocessable_entity
     end

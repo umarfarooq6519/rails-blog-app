@@ -58,6 +58,10 @@ group :development do
 
   # Added for hot reloading
   gem "hotwire-livereload", "~> 2.0"
+  
+  # Preview emails in the browser instead of sending them
+  gem 'letter_opener', '~> 1.10'
+  gem 'letter_opener_web', '~> 3.0'
 end
 
 group :test do
